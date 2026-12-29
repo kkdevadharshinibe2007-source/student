@@ -8,4 +8,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface StudentRepository extends JpaRepository<Student, Long> {
 
+    // Check whether an email already exists
+    boolean existsByEmailIgnoreCase(String email);
+
+    // Check duplicate email while excluding the current student
+    boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
 }
